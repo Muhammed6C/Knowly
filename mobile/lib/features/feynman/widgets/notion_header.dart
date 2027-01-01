@@ -19,21 +19,27 @@ class NotionHeader extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        Material(
-          color: KnowlyColors.card,
-          shape: const CircleBorder(),
-          elevation: 1,
-          shadowColor: Colors.black12,
-          child: InkWell(
-            onTap: onBack ?? () => Navigator.maybePop(context),
-            customBorder: const CircleBorder(),
-            child: const SizedBox(
-              width: 48,
-              height: 48,
-              child: Icon(
-                Icons.chevron_left_rounded,
-                color: KnowlyColors.textPrimary,
-                size: 28,
+        Container(
+          decoration: BoxDecoration(
+            color: KnowlyColors.card,
+            shape: BoxShape.circle,
+            border: Border.all(color: KnowlyColors.softBlue),
+            boxShadow: KnowlyShadows.card,
+          ),
+          child: Material(
+            color: Colors.transparent,
+            shape: const CircleBorder(),
+            child: InkWell(
+              onTap: onBack ?? () => Navigator.maybePop(context),
+              customBorder: const CircleBorder(),
+              child: const SizedBox(
+                width: 48,
+                height: 48,
+                child: Icon(
+                  Icons.chevron_left_rounded,
+                  color: KnowlyColors.textPrimary,
+                  size: 26,
+                ),
               ),
             ),
           ),
@@ -48,9 +54,9 @@ class NotionHeader extends StatelessWidget {
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                  letterSpacing: 0.8,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.9,
                   color: KnowlyColors.action,
                 ),
               ),
@@ -60,7 +66,7 @@ class NotionHeader extends StatelessWidget {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(
-                  fontSize: 20,
+                  fontSize: 18,
                   fontWeight: FontWeight.w800,
                   height: 1.15,
                   color: KnowlyColors.textPrimary,
@@ -71,19 +77,19 @@ class NotionHeader extends StatelessWidget {
         ),
         const SizedBox(width: 8),
         Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
           decoration: BoxDecoration(
             color: KnowlyColors.softBlue,
-            borderRadius: BorderRadius.circular(16),
+            borderRadius: BorderRadius.circular(20),
           ),
           child: const Text(
             'Feynman IA',
             maxLines: 1,
             softWrap: false,
             style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w700,
-              color: KnowlyColors.textPrimary,
+              fontSize: 11.5,
+              fontWeight: FontWeight.w800,
+              color: KnowlyColors.action,
             ),
           ),
         ),

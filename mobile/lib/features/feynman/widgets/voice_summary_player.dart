@@ -22,25 +22,8 @@ class VoiceSummaryPlayer extends StatefulWidget {
 
 class _VoiceSummaryPlayerState extends State<VoiceSummaryPlayer> {
   static const List<double> _waveHeights = [
-    12,
-    22,
-    16,
-    28,
-    18,
-    32,
-    24,
-    14,
-    26,
-    20,
-    30,
-    16,
-    22,
-    12,
-    24,
-    18,
-    14,
-    20,
-    12,
+    12, 20, 14, 28, 18, 32, 24, 14, 26, 20, 30, 16,
+    22, 12, 24, 18, 14, 22, 28, 16, 20, 14, 18, 12,
   ];
 
   bool _isPlaying = false;
@@ -51,15 +34,10 @@ class _VoiceSummaryPlayerState extends State<VoiceSummaryPlayer> {
       decoration: BoxDecoration(
         color: KnowlyColors.card,
         borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D124F70),
-            blurRadius: 12,
-            offset: Offset(0, 4),
-          ),
-        ],
+        border: Border.all(color: KnowlyColors.softBlue),
+        boxShadow: KnowlyShadows.card,
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: widget.hasAudio ? _buildPlayer() : _buildEmptyState(),
     );
   }
@@ -76,26 +54,26 @@ class _VoiceSummaryPlayerState extends State<VoiceSummaryPlayer> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
               decoration: BoxDecoration(
                 color: KnowlyColors.softBlue,
-                borderRadius: BorderRadius.circular(16),
+                borderRadius: BorderRadius.circular(20),
               ),
               child: const Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Icon(
                     Icons.volume_up_rounded,
-                    size: 16,
+                    size: 14,
                     color: KnowlyColors.action,
                   ),
-                  SizedBox(width: 6),
+                  SizedBox(width: 5),
                   Text(
                     'Résumé Vocal',
                     style: TextStyle(
-                      fontSize: 12,
-                      fontWeight: FontWeight.w700,
-                      color: KnowlyColors.textPrimary,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: KnowlyColors.action,
                     ),
                   ),
                 ],
@@ -103,10 +81,11 @@ class _VoiceSummaryPlayerState extends State<VoiceSummaryPlayer> {
             ),
             Text(
               '${_formatDuration(widget.elapsedSec)} / ${_formatDuration(widget.durationSec)}',
-              style: const TextStyle(
-                fontSize: 12,
-                fontWeight: FontWeight.w700,
-                color: KnowlyColors.textSecondary,
+              style: TextStyle(
+                fontSize: 11.5,
+                fontWeight: FontWeight.w800,
+                fontFeatures: const [FontFeature.tabularFigures()],
+                color: KnowlyColors.textPrimary.withValues(alpha: 0.65),
               ),
             ),
           ],
@@ -114,39 +93,52 @@ class _VoiceSummaryPlayerState extends State<VoiceSummaryPlayer> {
         const SizedBox(height: 12),
         Row(
           children: [
-            Material(
-              color: KnowlyColors.action,
-              shape: const CircleBorder(),
-              child: InkWell(
-                onTap: () => setState(() => _isPlaying = !_isPlaying),
-                customBorder: const CircleBorder(),
-                child: SizedBox(
-                  width: 48,
-                  height: 48,
-                  child: Icon(
-                    _isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    color: Colors.white,
-                    size: 28,
+            Container(
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                boxShadow: KnowlyShadows.fab,
+              ),
+              child: Material(
+                color: KnowlyColors.action,
+                shape: const CircleBorder(),
+                child: InkWell(
+                  onTap: () => setState(() => _isPlaying = !_isPlaying),
+                  customBorder: const CircleBorder(),
+                  child: SizedBox(
+                    width: 48,
+                    height: 48,
+                    child: Icon(
+                      _isPlaying
+                          ? Icons.pause_rounded
+                          : Icons.play_arrow_rounded,
+                      color: Colors.white,
+                      size: 26,
+                    ),
                   ),
                 ),
               ),
             ),
             const SizedBox(width: 12),
             Expanded(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: List.generate(_waveHeights.length, (i) {
-                  return Container(
-                    width: 4,
-                    height: _waveHeights[i],
-                    decoration: BoxDecoration(
-                      color: i < activeBars
-                          ? KnowlyColors.action
-                          : KnowlyColors.softBlue,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  );
-                }),
+              child: SizedBox(
+                height: 36,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: List.generate(_waveHeights.length, (i) {
+                    return AnimatedContainer(
+                      duration: const Duration(milliseconds: 200),
+                      width: 4,
+                      height: _waveHeights[i],
+                      decoration: BoxDecoration(
+                        color: i < activeBars
+                            ? KnowlyColors.action
+                            : KnowlyColors.softBlue,
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                    );
+                  }),
+                ),
               ),
             ),
           ],
