@@ -1,5 +1,6 @@
 <?php
 
+use App\Modules\AiService\Controllers\FeynmanController;
 use App\Modules\Auth\Controllers\AuthController;
 use App\Modules\Shared\Controllers\SyncableResourceController;
 use App\Modules\Sync\Controllers\SyncController;
@@ -31,6 +32,10 @@ Route::prefix('v1')->group(function () {
             Route::post('/push', [SyncController::class, 'push']);
             Route::get('/pull', [SyncController::class, 'pull']);
         });
+
+        Route::post('/notions/{id}/medias', [FeynmanController::class, 'uploadMedia']);
+        Route::post('/notions/{id}/verification', [FeynmanController::class, 'verify'])
+            ->middleware('throttle:ai-verification');
 
         $resources = [
             'matieres' => 'matiere',
