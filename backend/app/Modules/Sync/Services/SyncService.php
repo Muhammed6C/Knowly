@@ -124,7 +124,7 @@ class SyncService
             ];
         }
 
-        $validator = Validator::make($payload, $modelClass::syncValidationRules(false));
+        $validator = Validator::make($payload, $modelClass::syncValidationRules(false, $user->id));
         if ($validator->fails()) {
             return $this->errorResult($operationId, $entityType, $entityId, 'validation_error', $validator->errors()->first());
         }
@@ -178,7 +178,7 @@ class SyncService
             ];
         }
 
-        $validator = Validator::make($payload, $modelClass::syncValidationRules(true));
+        $validator = Validator::make($payload, $modelClass::syncValidationRules(true, $user->id));
         if ($validator->fails()) {
             return $this->errorResult($operationId, $entityType, $entityId, 'validation_error', $validator->errors()->first());
         }

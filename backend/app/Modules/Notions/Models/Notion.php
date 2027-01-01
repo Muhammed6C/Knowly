@@ -3,6 +3,7 @@
 namespace App\Modules\Notions\Models;
 
 use App\Modules\Shared\Models\SyncableModel;
+use Illuminate\Validation\Rule;
 
 class Notion extends SyncableModel
 {
@@ -27,13 +28,19 @@ class Notion extends SyncableModel
         'version' => 'integer',
     ];
 
-    public static function syncValidationRules(bool $isUpdate = false): array
+    public static function syncValidationRules(bool $isUpdate = false, ?int $userId = null): array
     {
         $req = $isUpdate ? 'sometimes' : 'required';
+        $matiereExists = $userId !== null
+            ? Rule::exists('matieres', 'id')->where('user_id', $userId)
+            : 'exists:matieres,id';
+        $dossierExists = $userId !== null
+            ? Rule::exists('dossiers', 'id')->where('user_id', $userId)
+            : 'exists:dossiers,id';
 
         return [
-            'matiere_id' => [$req, 'uuid', 'exists:matieres,id'],
-            'dossier_id' => ['nullable', 'uuid', 'exists:dossiers,id'],
+            'matiere_id' => [$req, 'uuid', $matiereExists],
+            'dossier_id' => ['nullable', 'uuid', $dossierExists],
             'title' => [$req, 'string', 'max:255'],
             'content' => ['nullable', 'string'],
             'feynman_explanation' => ['nullable', 'string'],

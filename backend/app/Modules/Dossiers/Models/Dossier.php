@@ -3,6 +3,7 @@
 namespace App\Modules\Dossiers\Models;
 
 use App\Modules\Shared\Models\SyncableModel;
+use Illuminate\Validation\Rule;
 
 class Dossier extends SyncableModel
 {
@@ -17,12 +18,15 @@ class Dossier extends SyncableModel
         'version',
     ];
 
-    public static function syncValidationRules(bool $isUpdate = false): array
+    public static function syncValidationRules(bool $isUpdate = false, ?int $userId = null): array
     {
         $req = $isUpdate ? 'sometimes' : 'required';
+        $matiereExists = $userId !== null
+            ? Rule::exists('matieres', 'id')->where('user_id', $userId)
+            : 'exists:matieres,id';
 
         return [
-            'matiere_id' => [$req, 'uuid', 'exists:matieres,id'],
+            'matiere_id' => [$req, 'uuid', $matiereExists],
             'parent_id' => ['nullable', 'uuid'],
             'name' => [$req, 'string', 'max:255'],
         ];

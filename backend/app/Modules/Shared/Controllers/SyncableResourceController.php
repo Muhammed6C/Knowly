@@ -31,7 +31,7 @@ class SyncableResourceController extends Controller
         $modelClass = EntityRegistry::resolve($entityType);
         $rules = array_merge(
             ['id' => ['sometimes', 'uuid']],
-            $modelClass::syncValidationRules(false)
+            $modelClass::syncValidationRules(false, $request->user()->id)
         );
 
         $validated = $request->validate($rules);
@@ -66,7 +66,7 @@ class SyncableResourceController extends Controller
             ], 409);
         }
 
-        $validated = $request->validate($modelClass::syncValidationRules(true));
+        $validated = $request->validate($modelClass::syncValidationRules(true, $request->user()->id));
         $record->fill($validated);
         $record->version = (int) $record->version + 1;
         $record->save();
