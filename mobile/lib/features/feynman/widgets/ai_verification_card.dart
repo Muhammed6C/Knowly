@@ -11,11 +11,6 @@ class AiVerificationCard extends StatelessWidget {
     required this.pointsManquants,
     this.onStartDuel,
     this.onVerifyWithAi,
-    this.onRetry,
-    this.isLoading = false,
-    this.isOffline = false,
-    this.errorMessage,
-    this.needsReverification = false,
   });
 
   final int? score;
@@ -24,37 +19,19 @@ class AiVerificationCard extends StatelessWidget {
   final List<String> pointsManquants;
   final VoidCallback? onStartDuel;
   final VoidCallback? onVerifyWithAi;
-  final VoidCallback? onRetry;
-  final bool isLoading;
-  final bool isOffline;
-  final String? errorMessage;
-  final bool needsReverification;
 
   @override
   Widget build(BuildContext context) {
     final hasScore = score != null;
-    final actionLabel = isLoading
-        ? 'Analyse en cours…'
-        : isOffline
-        ? 'Connexion requise'
-        : hasScore
-        ? 'Lancer le Duel Vocal IA'
-        : 'Vérifier avec l’IA';
-    final actionEnabled = !isLoading && !isOffline;
 
     return Container(
       decoration: BoxDecoration(
         color: KnowlyColors.aiCard,
-        borderRadius: BorderRadius.circular(20),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x0D124F70),
-            blurRadius: 12,
-            offset: Offset(0, 4),
-          ),
-        ],
+        borderRadius: BorderRadius.circular(22),
+        border: Border.all(color: KnowlyColors.aiCardBorder),
+        boxShadow: KnowlyShadows.card,
       ),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -67,33 +44,50 @@ class AiVerificationCard extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: KnowlyColors.card,
                   borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.white, width: 2),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x12124F70),
+                      blurRadius: 6,
+                      offset: Offset(0, 2),
+                    ),
+                  ],
                 ),
                 alignment: Alignment.center,
-                child: const Text('🦉', style: TextStyle(fontSize: 26)),
+                child: const Text('🦉', style: TextStyle(fontSize: 24)),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Row(
+                    Row(
                       children: [
-                        Icon(
-                          Icons.check_circle_rounded,
-                          size: 16,
-                          color: KnowlyColors.textPrimary,
+                        Container(
+                          width: 16,
+                          height: 16,
+                          decoration: const BoxDecoration(
+                            color: KnowlyColors.textPrimary,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.check_rounded,
+                            size: 11,
+                            color: KnowlyColors.aiCard,
+                          ),
                         ),
-                        SizedBox(width: 6),
+                        const SizedBox(width: 6),
                         Expanded(
                           child: Text(
                             'VÉRIFICATION FEYNMAN IA',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontSize: 11,
+                              fontSize: 10.5,
                               fontWeight: FontWeight.w800,
-                              letterSpacing: 0.6,
-                              color: KnowlyColors.textPrimary,
+                              letterSpacing: 0.7,
+                              color: KnowlyColors.textPrimary
+                                  .withValues(alpha: 0.75),
                             ),
                           ),
                         ),
@@ -102,33 +96,36 @@ class AiVerificationCard extends StatelessWidget {
                     const SizedBox(height: 4),
                     Text(
                       hasScore
-                          ? '$score% $masteryLabel — Points clés validés${needsReverification ? ' — À revérifier' : ''}'
+                          ? '$score% $masteryLabel — Points clés validés'
                           : 'Analyse IA non effectuée',
                       style: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.w900,
+                        height: 1.25,
                         color: KnowlyColors.textPrimary,
                       ),
                     ),
                     if (hasScore && pointsValides.isNotEmpty) ...[
                       const SizedBox(height: 4),
                       Text(
-                        'Validés : ${pointsValides.join(', ')}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: KnowlyColors.textPrimary,
+                        '${pointsValides.join(' & ')} OK',
+                        style: TextStyle(
+                          fontSize: 11.5,
+                          fontWeight: FontWeight.w700,
+                          color:
+                              KnowlyColors.textPrimary.withValues(alpha: 0.75),
                         ),
                       ),
                     ],
                     if (hasScore && pointsManquants.isNotEmpty) ...[
-                      const SizedBox(height: 4),
+                      const SizedBox(height: 2),
                       Text(
                         'À revoir : ${pointsManquants.join(', ')}',
-                        style: const TextStyle(
-                          fontSize: 13,
-                          fontWeight: FontWeight.w600,
-                          color: KnowlyColors.textSecondary,
+                        style: TextStyle(
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                          color:
+                              KnowlyColors.textPrimary.withValues(alpha: 0.65),
                         ),
                       ),
                     ],
@@ -137,27 +134,16 @@ class AiVerificationCard extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          if (errorMessage != null) ...[
-            Text(
-              errorMessage!,
-              style: const TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-                color: KnowlyColors.textPrimary,
-              ),
-            ),
-            const SizedBox(height: 8),
-          ],
-          SizedBox(
+          const SizedBox(height: 12),
+          Container(
             width: double.infinity,
             height: 48,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              boxShadow: KnowlyShadows.fab,
+            ),
             child: ElevatedButton.icon(
-              onPressed: actionEnabled
-                  ? (errorMessage != null
-                        ? (onRetry ?? onVerifyWithAi)
-                        : (hasScore ? onStartDuel : onVerifyWithAi))
-                  : null,
+              onPressed: hasScore ? (onStartDuel ?? () {}) : onVerifyWithAi,
               style: ElevatedButton.styleFrom(
                 backgroundColor: KnowlyColors.action,
                 foregroundColor: Colors.white,
@@ -166,21 +152,15 @@ class AiVerificationCard extends StatelessWidget {
                   borderRadius: BorderRadius.circular(16),
                 ),
               ),
-              icon: isLoading
-                  ? const SizedBox(
-                      width: 18,
-                      height: 18,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
-                  : Icon(hasScore ? Icons.mic_rounded : Icons.auto_awesome),
+              icon: Icon(
+                hasScore ? Icons.mic_rounded : Icons.auto_awesome,
+                size: 18,
+              ),
               label: Text(
-                actionLabel,
+                hasScore ? 'Lancer le Duel Vocal IA' : 'Vérifier avec l’IA',
                 style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w700,
+                  fontSize: 13.5,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ),
