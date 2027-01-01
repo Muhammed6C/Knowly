@@ -17,11 +17,13 @@ class Notion extends SyncableModel
         'content',
         'feynman_explanation',
         'mastery_level',
+        'mastery',
         'version',
     ];
 
     protected $casts = [
         'mastery_level' => 'integer',
+        'mastery' => 'integer',
         'version' => 'integer',
     ];
 
