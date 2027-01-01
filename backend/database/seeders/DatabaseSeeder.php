@@ -22,6 +22,9 @@ class DatabaseSeeder extends Seeder
             'email' => 'test@example.com',
         ]);
 
-        $this->call(FeynmanSampleSeeder::class);
+        $this->call([
+            FeynmanSampleSeeder::class,
+            MatiereDetailSampleSeeder::class,
+        ]);
     }
 }
