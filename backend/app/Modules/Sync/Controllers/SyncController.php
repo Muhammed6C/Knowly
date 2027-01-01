@@ -16,7 +16,7 @@ class SyncController extends Controller
         $validated = $request->validate([
             'operations' => ['required', 'array', 'max:200'],
             'operations.*.id' => ['required', 'string', 'max:100'],
-            'operations.*.entity_type' => ['required', 'string', 'in:matiere,dossier,notion,flashcard,focus_session'],
+            'operations.*.entity_type' => ['required', 'string', 'in:matiere,dossier,notion,flashcard,focus_session,notion_media,ai_verification,review_log'],
             'operations.*.entity_id' => ['required', 'uuid'],
             'operations.*.operation' => ['required', 'string', 'in:create,update,delete'],
             'operations.*.payload' => ['nullable', 'array'],
