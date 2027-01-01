@@ -70,7 +70,7 @@
 
 ## 4. Plan d'exécution
 - [x] **Étape 1 (BDD)** : vérifier `dossiers`, `notions` et `mastery`. Données de test : 4 dossiers, 12 notions.
-- [ ] **Étape 2 (Backend)** : vérifier que `Dossier` et `Notion` sont synchronisés et filtrés par utilisateur. Tests `php artisan test`.
+- [x] **Étape 2 (Backend)** : vérifier que `Dossier` et `Notion` sont synchronisés et filtrés par utilisateur. Tests `php artisan test`.
 - [ ] **Étape 3 (Frontend UI)** : interface statique avec `MatiereDetailState` fictif.
 - [ ] **Étape 4 (Branchement)** : repositories SQLite, route `MatiereDetailScreen(matiereId)` puis `FeynmanNotionScreen(notionId)`, mise à jour automatique au retour.
 - [ ] **Étape 5 (Tests)** :
