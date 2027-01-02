@@ -14,6 +14,8 @@ class KnowlyColors {
   static const Color aiCard = Color(0xFFBDF4E4);
   static const Color aiCardBorder = Color(0xFF9FEAD4);
   static const Color warningDot = Color(0xFFFFD978);
+  static const Color coral = Color(0xFFC03F16);
+  static const Color coralSoft = Color(0xFFFFE6DD);
 }
 
 class KnowlyShadows {
@@ -41,11 +43,7 @@ class KnowlyShadows {
       spreadRadius: -4,
       offset: Offset(0, 10),
     ),
-    BoxShadow(
-      color: Color(0x1F124F70),
-      blurRadius: 6,
-      offset: Offset(0, 2),
-    ),
+    BoxShadow(color: Color(0x1F124F70), blurRadius: 6, offset: Offset(0, 2)),
   ];
 
   static const List<BoxShadow> dock = [
@@ -75,34 +73,34 @@ class AppTheme {
   AppTheme._();
 
   static ThemeData get light => ThemeData(
-        useMaterial3: true,
-        fontFamily: KnowlyFonts.primary,
-        scaffoldBackgroundColor: KnowlyColors.background,
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: KnowlyColors.action,
-          surface: KnowlyColors.card,
-        ),
-        textTheme: const TextTheme(
-          titleLarge: TextStyle(
-            fontSize: 20,
-            fontWeight: FontWeight.w800,
-            color: KnowlyColors.textPrimary,
-          ),
-          titleMedium: TextStyle(
-            fontSize: 16,
-            fontWeight: FontWeight.w700,
-            color: KnowlyColors.textPrimary,
-          ),
-          bodyMedium: TextStyle(
-            fontSize: 14,
-            fontWeight: FontWeight.w500,
-            color: KnowlyColors.textPrimary,
-          ),
-          bodySmall: TextStyle(
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-            color: KnowlyColors.textSecondary,
-          ),
-        ),
-      );
+    useMaterial3: true,
+    fontFamily: KnowlyFonts.primary,
+    scaffoldBackgroundColor: KnowlyColors.background,
+    colorScheme: ColorScheme.fromSeed(
+      seedColor: KnowlyColors.action,
+      surface: KnowlyColors.card,
+    ),
+    textTheme: const TextTheme(
+      titleLarge: TextStyle(
+        fontSize: 20,
+        fontWeight: FontWeight.w800,
+        color: KnowlyColors.textPrimary,
+      ),
+      titleMedium: TextStyle(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
+        color: KnowlyColors.textPrimary,
+      ),
+      bodyMedium: TextStyle(
+        fontSize: 14,
+        fontWeight: FontWeight.w500,
+        color: KnowlyColors.textPrimary,
+      ),
+      bodySmall: TextStyle(
+        fontSize: 12,
+        fontWeight: FontWeight.w600,
+        color: KnowlyColors.textSecondary,
+      ),
+    ),
+  );
 }

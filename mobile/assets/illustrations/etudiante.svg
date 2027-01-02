@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="132" height="132" viewBox="0 0 160 160" role="img" aria-label="Illustration d’une étudiante qui révise avec son casque">
+<circle cx="80" cy="84" r="70" fill="#FFD978"/>
+<path d="M38 150c0-38 16-58 42-58s42 20 42 58z" fill="#FF7A59"/>
+<path d="M66 93c4 10 24 10 28 0l-6-6H72z" fill="#E4603F"/>
+<rect x="72" y="74" width="16" height="22" rx="8" fill="#8A5036"/>
+<circle cx="80" cy="34" r="17" fill="#2B1B1F"/>
+<circle cx="80" cy="62" r="27" fill="#A4623F"/>
+<path d="M53 60c-2-22 12-32 28-32 18 0 29 12 26 32-8-2-18-8-22-16-7 9-19 15-32 16z" fill="#2B1B1F"/>
+<path d="M50 62c0-42 60-42 60 0" fill="none" stroke="#124F70" stroke-width="5"/>
+<rect x="45" y="56" width="11" height="20" rx="5.5" fill="#124F70"/><rect x="104" y="56" width="11" height="20" rx="5.5" fill="#124F70"/>
+<path d="M66 64q4-5 8 0M86 64q4-5 8 0" fill="none" stroke="#2B1B1F" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M71 74q9 9 18 0z" fill="#fff"/>
+<path d="M36 114h72l8 36H44z" fill="#124F70"/><circle cx="77" cy="132" r="6" fill="#83D8F7"/>
+<rect x="18" y="148" width="124" height="8" rx="4" fill="#0F3E58"/>
+<circle cx="42" cy="146" r="7" fill="#A4623F"/><circle cx="119" cy="146" r="7" fill="#A4623F"/></svg>

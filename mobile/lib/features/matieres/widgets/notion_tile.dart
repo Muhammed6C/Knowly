@@ -1,14 +1,11 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../models/matiere_detail_state.dart';
 
 class NotionTile extends StatelessWidget {
-  const NotionTile({
-    super.key,
-    required this.notion,
-    required this.onTap,
-  });
+  const NotionTile({super.key, required this.notion, required this.onTap});
 
   final NotionSummary notion;
   final VoidCallback onTap;
@@ -45,6 +42,20 @@ class NotionTile extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
             child: Row(
               children: [
+                Container(
+                  width: 28,
+                  height: 28,
+                  decoration: BoxDecoration(
+                    color: DossierIllustration.bgColorFor(notion.dossierName),
+                    borderRadius: BorderRadius.circular(8),
+                  ),
+                  padding: const EdgeInsets.all(5),
+                  child: SvgPicture.asset(
+                    notion.illustrationAsset,
+                    fit: BoxFit.contain,
+                  ),
+                ),
+                const SizedBox(width: 10),
                 Expanded(
                   child: Text(
                     notion.title,

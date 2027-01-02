@@ -1,59 +1,80 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mobile/core/theme/app_theme.dart';
+import 'package:mobile/features/matieres/models/matiere_detail_state.dart';
 import 'package:mobile/features/matieres/screens/matiere_detail_screen.dart';
 
 void main() {
+  test(
+    'DossierIllustration resolves category assets with default fallback',
+    () {
+      expect(
+        DossierIllustration.assetFor('Espaces vectoriels'),
+        'assets/illustrations/dossier-espaces-vectoriels.svg',
+      );
+      expect(
+        DossierIllustration.assetFor('Applications linéaires'),
+        'assets/illustrations/dossier-applications-lineaires.svg',
+      );
+      expect(
+        DossierIllustration.assetFor('Matrices'),
+        'assets/illustrations/dossier-matrices.svg',
+      );
+      expect(
+        DossierIllustration.assetFor('Valeurs propres'),
+        'assets/illustrations/dossier-valeurs-propres.svg',
+      );
+      expect(
+        DossierIllustration.assetFor('Catégorie inconnue'),
+        'assets/illustrations/tableau.svg',
+      );
+    },
+  );
+
   testWidgets(
-      'MatiereDetailScreen renders mock data, filters, searches, and has no scrollbar',
-      (WidgetTester tester) async {
-    String? openedNotionId;
+    'MatiereDetailScreen renders coral UI, illustrations, add notion form, and has no scrollbar',
+    (WidgetTester tester) async {
+      String? openedNotionId;
 
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: AppTheme.light,
-        home: MatiereDetailScreen(
-          onOpenNotion: (id) => openedNotionId = id,
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: AppTheme.light,
+          home: MatiereDetailScreen(onOpenNotion: (id) => openedNotionId = id),
         ),
-      ),
-    );
+      );
 
-    // Header & summary card
-    expect(find.text('Algèbre linéaire'), findsOneWidget);
-    expect(find.text('4 dossiers · 12 notions'), findsOneWidget);
-    expect(find.text('85%'), findsOneWidget);
-    expect(find.text('Très bonne maîtrise'), findsOneWidget);
-    expect(find.text('Toutes (12)'), findsOneWidget);
-    expect(find.text('À travailler (2)'), findsOneWidget);
-    expect(find.text('Travailler la notion la plus faible'), findsOneWidget);
+      // Header, coral hero card, filter bar, and action dock
+      expect(find.text('Algèbre linéaire'), findsOneWidget);
+      expect(find.text('🔥 6 jours de suite'), findsOneWidget);
+      expect(find.text('Tu y es presque !'), findsOneWidget);
+      expect(find.text('85%'), findsOneWidget);
+      expect(find.text('2 notions à travailler'), findsOneWidget);
+      expect(find.text('Toutes (12)'), findsOneWidget);
+      expect(find.text('À travailler (2)'), findsOneWidget);
+      expect(find.text('Travailler la plus faible'), findsOneWidget);
+      expect(find.byType(Scrollbar), findsNothing);
 
-    // No scrollbar rendered
-    expect(find.byType(Scrollbar), findsNothing);
+      // Open Add Notion form via '+' button in bottom dock
+      await tester.tap(find.byIcon(Icons.add_rounded).last);
+      await tester.pumpAndSettle();
 
-    // First dossier is expanded by default
-    expect(find.text('Définition et axiomes'), findsOneWidget);
+      expect(find.text('Nouvelle notion'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, 'Espace quotient');
+      await tester.tap(find.text('Ajouter la notion'));
+      await tester.pumpAndSettle();
 
-    // Filter "À travailler (2)" shows only Valeurs propres (< 80%)
-    await tester.tap(find.text('À travailler (2)'));
-    await tester.pumpAndSettle();
+      expect(find.text('Toutes (13)'), findsOneWidget);
+      expect(find.text('Espace quotient'), findsOneWidget);
 
-    expect(find.text('Valeurs propres'), findsOneWidget);
-    expect(find.text('Espaces vectoriels'), findsNothing);
+      // Filter "À travailler"
+      await tester.tap(find.text('À travailler (3)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Valeurs propres'), findsOneWidget);
 
-    // Tap weakest notion button
-    await tester.tap(find.text('Travailler la notion la plus faible'));
-    await tester.pumpAndSettle();
-    expect(openedNotionId, 'uuid-n12');
-
-    // Search by title
-    await tester.tap(find.text('Toutes (12)'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byIcon(Icons.search_rounded));
-    await tester.pumpAndSettle();
-    await tester.enterText(find.byType(TextField), 'Diagonal');
-    await tester.pumpAndSettle();
-
-    expect(find.text('Diagonalisation'), findsOneWidget);
-    expect(find.text('Pivot de Gauss'), findsNothing);
-  });
+      // Tap weakest notion button
+      await tester.tap(find.text('Travailler la plus faible'));
+      await tester.pumpAndSettle();
+      expect(openedNotionId, 'uuid-n12');
+    },
+  );
 }

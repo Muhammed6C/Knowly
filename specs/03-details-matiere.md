@@ -53,7 +53,7 @@
   ```
 
 ## 3. Directives UI & UX (Frontend)
-- **Composants à créer** (`mobile/lib/features/matieres/`) : `MatiereDetailScreen`, `GlassSurface` (dans `core/theme`), `GlassHeader`, `MasterySummaryCard`, `NotionFilterBar`, `DossierSection`, `NotionTile`, `GlassActionDock`.
+- **Composants à créer** (`mobile/lib/features/matieres/`) : `MatiereDetailScreen`, `GlassSurface` (dans `core/theme`), `GlassHeader`, `MasteryHeroCard`, `DossierIllustration`, `NotionFilterBar`, `DossierSection`, `NotionTile`, `GlassActionDock`, `AddNotionSheet`, `CategoryPicker`, `PressableButton`.
 - **Maquette** : planche « Détail d'une matière » (interactive).
 - **Liquid glass** (en-tête, filtre et barre du bas seulement) :
   - `ClipRRect` + `BackdropFilter` avec flou d'environ 22 ;
@@ -61,13 +61,31 @@
   - le contenu défile **sous** l'en-tête et la barre du bas ;
   - les cartes de contenu restent presque opaques pour être lisibles ;
   - sur un téléphone lent ou avec transparence réduite : fond blanc à 94 %, sans flou.
-- **Style** : fond `#F1FBFF` avec halos discrets `#83D8F7` et `#BDF4E4`, texte `#124F70`, bouton principal `#124F70`, Nunito incluse dans l'app, marges 20, zones tactiles d'au moins 48 × 48.
-- **Disposition** : en-tête (retour, matière, compteurs, recherche) → anneau de maîtrise → filtre « Toutes / À travailler » → dossiers dépliables → barre « Travailler la notion la plus faible ».
+- **Style** : fond `#F1FBFF` avec halos discrets `#83D8F7` et `#BDF4E4`, texte `#124F70`, Nunito incluse dans l'app, marges 20, zones tactiles d'au moins 48 × 48.
+- **Couleur d'accent corail** : `#C2410C` pour les boutons principaux (texte blanc, bord bas `#8F2F08` pour un effet 3D), `#FF7A59` pour les détails, `#FFE9E0` pour les cartes illustrées.
+- **Illustrations** (SVG dans les assets, disponibles hors ligne) : étudiante avec casque sur la carte d'accueil et sur Feynman IA, une illustration par dossier, mascotte pour l'IA. Prévoir une illustration par défaut pour les nouveaux dossiers.
+- **Carte illustrée** : série de jours (règle de la spec 01, cachée si aucune), message, barre de maîtrise, notions à travailler.
+- **Disposition** : en-tête (retour, matière, recherche) → carte illustrée → filtre « Toutes / À travailler » → dossiers dépliables → barre « Travailler la plus faible » + « + ».
+- **Formulaire (modal)** : bouton « + » à côté du bouton principal. Feuille qui monte du bas avec fond flouté : titre, champ « Nom de la notion », 4 catégories en couleur, bouton « Ajouter la notion », fermeture par « × », glissement vers le bas ou retour. Le clavier ne doit pas cacher le bouton.
+- **En-tête** : nom de la matière seul, sans compteurs.
+- **Animations** (style Mimo) :
+ 
+  | Élément | Animation | Durée |
+  |---|---|---|
+  | Tout bouton | se réduit à 93 % puis rebondit, vibration légère | 220 ms |
+  | Ouverture du modal | monte du bas avec un petit rebond, fond en fondu | 420 ms |
+  | Fermeture | redescend | 220 ms |
+  | Changement d'écran | glissement et fondu | 340 ms |
+  | Lignes d'un dossier | apparaissent en montant | 300 ms |
+  | Barre de maîtrise | se remplit ou diminue en douceur | 600 ms |
+  | Message de succès | monte puis disparaît après 2,6 s | 350 ms |
+ 
+  Si le téléphone demande de réduire les animations, les désactiver.
 - **Interactions & États** :
   - *Chargement* : skeleton (résumé + 4 dossiers).
   - *Vide* : « Aucune notion pour le moment » + bouton d'ajout ; filtre sans résultat → « Tout est maîtrisé » ; recherche sans résultat → « Aucune notion trouvée ».
   - *Action* : un dossier ouvert à la fois ; recherche par titre ; clic sur une notion → transition vers Feynman IA ; un double clic n'ouvre qu'un seul écran.
-
+  
 ## 4. Plan d'exécution
 - [x] **Étape 1 (BDD)** : vérifier `dossiers`, `notions` et `mastery`. Données de test : 4 dossiers, 12 notions.
 - [x] **Étape 2 (Backend)** : vérifier que `Dossier` et `Notion` sont synchronisés et filtrés par utilisateur. Tests `php artisan test`.

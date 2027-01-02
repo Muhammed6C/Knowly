@@ -66,6 +66,11 @@ class _FilterTab extends StatelessWidget {
       decoration: BoxDecoration(
         color: selected ? KnowlyColors.textPrimary : Colors.transparent,
         borderRadius: BorderRadius.circular(24),
+        border: selected
+            ? const Border(
+                bottom: BorderSide(color: KnowlyColors.coral, width: 3),
+              )
+            : null,
       ),
       child: Material(
         color: Colors.transparent,

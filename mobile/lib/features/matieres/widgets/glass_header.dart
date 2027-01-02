@@ -7,8 +7,6 @@ class GlassHeader extends StatelessWidget {
   const GlassHeader({
     super.key,
     required this.title,
-    required this.dossierCount,
-    required this.notionCount,
     required this.isSearching,
     required this.searchQuery,
     required this.onToggleSearch,
@@ -17,8 +15,6 @@ class GlassHeader extends StatelessWidget {
   });
 
   final String title;
-  final int dossierCount;
-  final int notionCount;
   final bool isSearching;
   final String searchQuery;
   final VoidCallback onToggleSearch;
@@ -43,32 +39,15 @@ class GlassHeader extends StatelessWidget {
               ),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w800,
-                        color: KnowlyColors.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 1),
-                    Text(
-                      '$dossierCount dossiers · $notionCount notions',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontSize: 12,
-                        fontWeight: FontWeight.w600,
-                        color: KnowlyColors.textPrimary.withValues(alpha: 0.65),
-                      ),
-                    ),
-                  ],
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w800,
+                    color: KnowlyColors.textPrimary,
+                  ),
                 ),
               ),
               const SizedBox(width: 8),

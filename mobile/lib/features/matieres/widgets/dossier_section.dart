@@ -1,3 +1,4 @@
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_theme.dart';
@@ -47,13 +48,13 @@ class DossierSection extends StatelessWidget {
                       width: 44,
                       height: 44,
                       decoration: BoxDecoration(
-                        color: KnowlyColors.softBlue,
+                        color: DossierIllustration.bgColorFor(dossier.name),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(
-                        Icons.folder_outlined,
-                        color: KnowlyColors.textPrimary,
-                        size: 22,
+                      padding: const EdgeInsets.all(8),
+                      child: SvgPicture.asset(
+                        dossier.illustrationAsset,
+                        fit: BoxFit.contain,
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -77,8 +78,9 @@ class DossierSection extends StatelessWidget {
                             style: TextStyle(
                               fontSize: 12.5,
                               fontWeight: FontWeight.w600,
-                              color: KnowlyColors.textPrimary
-                                  .withValues(alpha: 0.60),
+                              color: KnowlyColors.textPrimary.withValues(
+                                alpha: 0.60,
+                              ),
                             ),
                           ),
                         ],
