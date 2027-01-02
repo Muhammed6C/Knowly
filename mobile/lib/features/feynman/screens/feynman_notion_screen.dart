@@ -11,9 +11,11 @@ import '../widgets/voice_summary_player.dart';
 class FeynmanNotionScreen extends StatelessWidget {
   const FeynmanNotionScreen({
     super.key,
+    this.notionId,
     this.state,
   });
 
+  final String? notionId;
   final FeynmanUiState? state;
 
   @override

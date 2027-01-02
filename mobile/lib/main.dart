@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
-import 'features/feynman/screens/feynman_notion_screen.dart';
+import 'features/matieres/screens/matiere_detail_screen.dart';
 
 void main() {
   runApp(const KnowlyApp());
@@ -16,7 +16,7 @@ class KnowlyApp extends StatelessWidget {
       title: 'Knowly',
       theme: AppTheme.light,
       debugShowCheckedModeBanner: false,
-      home: const FeynmanNotionScreen(),
+      home: const MatiereDetailScreen(),
     );
   }
 }
